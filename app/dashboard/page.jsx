@@ -1,0 +1,6 @@
+'use client'; import { useEffect, useState } from 'react'; import { supabase } from '../../lib/supabaseClient';
+export default function DashboardClient(){ const [user, setUser] = useState(null); const [ideas, setIdeas] = useState([]);
+useEffect(()=> { supabase.auth.getSession().then(({ data }) => { setUser(data?.session?.user ?? null); }); const { data: listener } = supabase.auth.onAuthStateChange((event, session) => { setUser(session?.user ?? null); }); return () => listener?.subscription?.unsubscribe?.(); },[]);
+if(user === null) return <main className="container"><div className="muted">Comprobando sesión…</div></main>;
+if(!user){ if(typeof window !== 'undefined') window.location.href = '/login'; return null; }
+return (<main className="container"><h2>Hola {user.user_metadata?.full_name || user.email}, aquí están tus ideas y analíticas.</h2><div style={{display:'flex',gap:12,marginTop:12}}><div className="card" style={{flex:2}}><button className="btn">Generar nueva idea viral</button><h4>Historial de ideas</h4><div className="muted">No hay ideas aún (demo)</div></div><aside style={{flex:1}}><div className="card">Engagement estimado <div style={{fontWeight:700}}>+34%</div></div><div className="card" style={{marginTop:12}}>Nicho sugerido: Comedia</div></aside></div></main>); }

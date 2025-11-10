@@ -1,0 +1,4 @@
+'use client'; import { useState } from 'react'; import { supabase } from '../../lib/supabaseClient';
+export default function Reset(){ const [email,setEmail]=useState(''); async function sendReset(){ const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: process.env.NEXT_PUBLIC_APP_URL + '/login' }); if(error) return alert(error.message); alert('Te hemos enviado un email con instrucciones.'); }
+return (<main className="container" style={{maxWidth:540}}><div className="card" style={{padding:28}}><h2>Recuperar contraseña</h2><input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Correo" style={inputStyles}/><button className="btn" onClick={sendReset}>Enviar instrucciones</button></div></main>); }
+const inputStyles = { padding:'10px 12px', borderRadius:10, border:'1px solid rgba(255,255,255,0.06)', background:'rgba(255,255,255,0.02)', color:'#fff' };

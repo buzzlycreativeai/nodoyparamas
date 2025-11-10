@@ -1,0 +1,2 @@
+import Stripe from 'stripe'; const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+export async function POST(req){ const { priceId } = await req.json(); const successUrl = `${process.env.NEXT_PUBLIC_APP_URL}/dashboard`; const cancelUrl = `${process.env.NEXT_PUBLIC_APP_URL}/pricing`; const session = await stripe.checkout.sessions.create({ mode: 'subscription', payment_method_types: ['card'], line_items: [{ price: priceId, quantity: 1 }], success_url: successUrl, cancel_url: cancelUrl }); return new Response(JSON.stringify({ url: session.url }), { status: 200 }); }
